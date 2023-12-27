@@ -7,8 +7,7 @@ import { test, expect } from 'playwright/lib';
 
 import ScrollL2Withdrawals from './ScrollL2Withdrawals';
 
-test('base view', async({ render, mockApiResponse, mockEnvs, mockTextAd }) => {
-  await mockTextAd();
+test('base view', async({ render, mockApiResponse, mockEnvs }) => {
   await mockEnvs(ENVS_MAP.scrollRollup);
   await mockApiResponse('core:scroll_l2_withdrawals', messagesMock.baseResponse);
   await mockApiResponse('core:scroll_l2_withdrawals_count', 3971111);

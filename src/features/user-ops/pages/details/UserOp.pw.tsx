@@ -21,8 +21,7 @@ test.beforeEach(async({ mockEnvs, mockApiResponse }) => {
   await mockApiResponse('core:tx', txMock.base, { pathParams: { hash: userOpData.transaction_hash } });
 });
 
-test('base view', async({ render, mockTextAd, mockApiResponse }) => {
-  await mockTextAd();
+test('base view', async({ render, mockApiResponse }) => {
   await mockApiResponse('core:user_op', userOpData, { pathParams: { hash: userOpData.hash } });
   await mockApiResponse('core:stats', { ...statsMock.base, coin_price: '2442.789' });
 
@@ -34,8 +33,7 @@ test('base view', async({ render, mockTextAd, mockApiResponse }) => {
 test.describe('mobile', () => {
   test.use({ viewport: devices['iPhone 13 Pro'].viewport });
 
-  test('base view', async({ render, mockTextAd, mockApiResponse }) => {
-    await mockTextAd();
+  test('base view', async({ render, mockApiResponse }) => {
     await mockApiResponse('core:user_op', userOpData, { pathParams: { hash: userOpData.hash } });
     await mockApiResponse('core:stats', { ...statsMock.base, coin_price: '2442.789' });
 

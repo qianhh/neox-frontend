@@ -46,8 +46,7 @@ const hooksConfig = {
   },
 };
 
-test('base view', async({ render, mockTextAd, mockApiResponse }) => {
-  await mockTextAd();
+test('base view', async({ render, mockApiResponse }) => {
   await mockApiResponse(
     'core:addresses_metadata_search',
     addresses,

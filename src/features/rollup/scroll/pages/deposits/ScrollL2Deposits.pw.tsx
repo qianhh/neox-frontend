@@ -7,8 +7,7 @@ import { test, expect } from 'playwright/lib';
 
 import ScrollL2Deposits from './ScrollL2Deposits';
 
-test('base view', async({ render, mockApiResponse, mockEnvs, mockTextAd }) => {
-  await mockTextAd();
+test('base view', async({ render, mockApiResponse, mockEnvs }) => {
   await mockEnvs(ENVS_MAP.scrollRollup);
   await mockApiResponse('core:scroll_l2_deposits', messagesMock.baseResponse);
   await mockApiResponse('core:scroll_l2_deposits_count', 3971111);

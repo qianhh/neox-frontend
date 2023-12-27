@@ -26,7 +26,6 @@ test('base view +@dark-mode', async({ render, page }) => {
     </MetadataUpdateProvider>,
   );
   await expect(component).toHaveScreenshot({
-    mask: [ page.locator(pwConfig.adsBannerSelector) ],
     maskColor: pwConfig.maskColor,
   });
 });
@@ -34,14 +33,13 @@ test('base view +@dark-mode', async({ render, page }) => {
 test.describe('mobile', () => {
   test.use({ viewport: devices['iPhone 13 Pro'].viewport });
 
-  test('base view', async({ render, page }) => {
+  test('base view', async({ render }) => {
     const component = await render(
       <MetadataUpdateProvider>
         <TokenInstanceDetails data={{ ...tokenInstanceMock.unique, image_url: null }} token={ tokenInfoERC721a }/>
       </MetadataUpdateProvider>,
     );
     await expect(component).toHaveScreenshot({
-      mask: [ page.locator(pwConfig.adsBannerSelector) ],
       maskColor: pwConfig.maskColor,
     });
   });

@@ -40,7 +40,6 @@ test('many chains +@mobile +@dark-mode', async({ render, mockApiResponse, page }
     { hooksConfig },
   );
   await expect(component).toHaveScreenshot({
-    mask: [ page.locator(pwConfig.adsBannerSelector) ],
     maskColor: pwConfig.maskColor,
   });
 });
@@ -69,7 +68,6 @@ test('many chains, selected chain +@mobile +@dark-mode', async({ render, mockApi
   await page.waitForResponse(selectedChainTokensUrl);
   await expect(component.getByText('show less')).toBeVisible();
   await expect(component).toHaveScreenshot({
-    mask: [ page.locator(pwConfig.adsBannerSelector) ],
     maskColor: pwConfig.maskColor,
   });
 });
@@ -97,7 +95,6 @@ test('zero net worth', async({ render, mockApiResponse, page }) => {
     { hooksConfig },
   );
   await expect(component).toHaveScreenshot({
-    mask: [ page.locator(pwConfig.adsBannerSelector) ],
     maskColor: pwConfig.maskColor,
   });
 });

@@ -53,7 +53,6 @@ const schema = composeSchemas([
   uiSchemas.navigationSchema,
   uiSchemas.footerSchema,
   uiSchemas.miscSchema,
-  featuresSchemas.adsSchema,
   featuresSchemas.crossChainTxsSchema,
   featuresSchemas.defiDropdownSchema,
   featuresSchemas.multichainButtonSchema,

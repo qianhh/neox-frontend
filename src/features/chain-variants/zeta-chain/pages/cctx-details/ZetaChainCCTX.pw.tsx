@@ -19,9 +19,8 @@ const hooksConfig = {
   },
 };
 
-test.beforeEach(async({ mockEnvs, mockTextAd, mockConfigResponse, mockAssetResponse, mockApiResponse }) => {
+test.beforeEach(async({ mockEnvs, mockConfigResponse, mockAssetResponse, mockApiResponse }) => {
   await mockEnvs(ENVS_MAP.zetaChain);
-  await mockTextAd();
   await mockConfigResponse('NEXT_PUBLIC_ZETACHAIN_SERVICE_CHAINS_CONFIG_URL', CCTX_CONFIG_URL, zetaChainCCTXConfig);
   await mockApiResponse('core:stats', statsMock.base);
   await mockAssetResponse(zetaChainCCTXConfig[1].chain_logo, './playwright/mocks/image_s.jpg');

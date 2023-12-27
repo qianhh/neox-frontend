@@ -7,9 +7,8 @@ import { test, expect } from 'playwright/lib';
 
 import OptimisticL2Withdrawals from './OptimisticL2Withdrawals';
 
-test('base view', async({ render, mockTextAd, mockEnvs, mockApiResponse }) => {
+test('base view', async({ render, mockEnvs, mockApiResponse }) => {
   test.slow();
-  await mockTextAd();
   await mockEnvs(ENVS_MAP.optimisticRollup);
   await mockApiResponse('core:optimistic_l2_withdrawals', withdrawalsData);
   await mockApiResponse('core:optimistic_l2_withdrawals_count', 397);

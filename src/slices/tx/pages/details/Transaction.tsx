@@ -17,7 +17,6 @@ import AppActionButton from 'src/features/address-metadata/components/AppActionB
 import MetadataTags from 'src/features/address-metadata/components/tag/MetadataTags';
 import useAppActionData from 'src/features/address-metadata/hooks/useAppActionData';
 import { getVisibleProtocolTags } from 'src/features/address-metadata/utils/get-visible-protocol-tags';
-import TextAd from 'src/features/ads/text/components/TextAd';
 import TxDetailsWrapped from 'src/features/chain-variants/suave/pages/tx/TxDetailsWrapped';
 import TxBlobs from 'src/features/data-availability/pages/tx/TxBlobs';
 import TxFheOperations from 'src/features/fhe-operations/pages/tx/TxFheOperations';
@@ -148,7 +147,6 @@ const TransactionPageContent = () => {
 
   return (
     <AddressHighlightProvider>
-      <TextAd mb={ 6 }/>
       <PageTitle
         title="Transaction details"
         contentAfter={ contentAfter }

@@ -18,8 +18,7 @@ import SearchBarDesktop from './SearchBarDesktop';
 const mockNoRedirect = (mockApiResponse: TestFnArgs['mockApiResponse'], q: string | number) =>
   mockApiResponse('core:search_check_redirect', searchMock.noRedirect, { queryParams: { q } });
 
-test.beforeEach(async({ mockAssetResponse, mockEnvs, mockTextAd }) => {
-  await mockTextAd();
+test.beforeEach(async({ mockAssetResponse, mockEnvs }) => {
   await mockAssetResponse(searchMock.token1.icon_url as string, './playwright/mocks/image_s.jpg');
   await mockEnvs([
     [ 'NEXT_PUBLIC_MARKETPLACE_ENABLED', 'false' ],

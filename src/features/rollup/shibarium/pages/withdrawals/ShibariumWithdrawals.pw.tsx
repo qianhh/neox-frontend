@@ -7,10 +7,9 @@ import { test, expect } from 'playwright/lib';
 
 import ShibariumWithdrawals from './ShibariumWithdrawals';
 
-test('base view', async({ render, mockApiResponse, mockEnvs, mockTextAd }) => {
+test('base view', async({ render, mockApiResponse, mockEnvs }) => {
   test.slow();
 
-  await mockTextAd();
   await mockEnvs(ENVS_MAP.shibariumRollup);
   await mockApiResponse('core:shibarium_withdrawals', withdrawalsData);
   await mockApiResponse('core:shibarium_withdrawals_count', 397);

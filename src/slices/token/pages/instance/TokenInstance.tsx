@@ -20,8 +20,6 @@ import {
   TOKEN_INFO_ERC_1155,
 } from 'src/slices/token/stubs';
 
-import TextAd from 'src/features/ads/text/components/TextAd';
-
 import throwOnResourceLoadError from 'src/shared/errors/throw-on-resource-load-error';
 import getQueryParamString from 'src/shared/router/get-query-param-string';
 import { useRouter } from 'src/shared/router/useRouter';
@@ -108,7 +106,6 @@ const TokenInstanceContent = () => {
 
   return (
     <MetadataUpdateProvider>
-      <TextAd mb={ 6 }/>
 
       <TokenInstancePageTitle
         isLoading={ isLoading }

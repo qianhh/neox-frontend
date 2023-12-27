@@ -3,7 +3,6 @@
 import { Center, Flex, useToken } from '@chakra-ui/react';
 import React, { useMemo } from 'react';
 
-import AdBanner from 'src/features/ads/banner/components/AdBanner';
 import Web3Boundary from 'src/features/connect-wallet/components/Web3Boundary';
 import useWeb3Wallet from 'src/features/connect-wallet/hooks/useWallet';
 import essentialDappsChainsConfig from 'src/features/marketplace/chains-config/essential-dapps';
@@ -74,15 +73,7 @@ export default function Swap() {
       <Web3Boundary fallback={ <Center h={ SWAP_WIDGET_MIN_HEIGHT }><ContentLoader/></Center> }>
         <SwapWidget/>
       </Web3Boundary>
-      { (feature?.essentialDappsAdEnabled && !isMobile) && (
-        <AdBanner
-          format="mobile"
-          w="fit-content"
-          borderRadius="md"
-          overflow="hidden"
-          ml="auto"
-        />
-      ) }
+      { (feature?.essentialDappsAdEnabled && !isMobile) }
     </Flex>
   );
 };

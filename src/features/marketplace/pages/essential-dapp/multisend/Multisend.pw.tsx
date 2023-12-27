@@ -39,7 +39,7 @@ test('base view +@dark-mode +@mobile', async({ render, mockEnvs, mockRpcResponse
 
   // the CSV editor is CodeMirror, whose placeholder settles its font a frame or two after mount
   await expect(component).toHaveScreenshot({
-    mask: [ page.locator(pwConfig.adsBannerSelector), component.locator('.cm-editor') ],
+    mask: [ component.locator('.cm-editor') ],
     maskColor: pwConfig.maskColor,
   });
 });

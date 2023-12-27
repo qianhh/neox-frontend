@@ -29,7 +29,6 @@ import { isTokenMultiplierEnabled, UI_MULTIPLIER_TOKEN_TYPE } from 'src/slices/t
 
 import Address3rdPartyWidgets from 'src/features/address-3rd-party-widgets/pages/address/Address3rdPartyWidgets';
 import useAddress3rdPartyWidgets from 'src/features/address-3rd-party-widgets/pages/address/useAddress3rdPartyWidgets';
-import TextAd from 'src/features/ads/text/components/TextAd';
 import { useMultichainContext } from 'src/features/multichain/context';
 
 import config from 'src/config';
@@ -206,7 +205,6 @@ const TokenPageContent = () => {
 
   return (
     <>
-      <TextAd mb={ 6 }/>
 
       <TokenPageTitle
         tokenQuery={ tokenQuery }

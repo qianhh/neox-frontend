@@ -4,7 +4,6 @@ import { Box, Center } from '@chakra-ui/react';
 import { MultisenderWidget } from '@multisender.app/multisender-react-widget';
 import React from 'react';
 
-import AdBanner from 'src/features/ads/banner/components/AdBanner';
 import Web3Boundary from 'src/features/connect-wallet/components/Web3Boundary';
 import essentialDappsChainsConfig from 'src/features/marketplace/chains-config/essential-dapps';
 
@@ -538,16 +537,7 @@ const Multisend = () => {
           />
         </Web3Boundary>
       </Container>
-      { (feature?.essentialDappsAdEnabled && !isMobile) && (
-        <AdBanner
-          format="desktop"
-          w="fit-content"
-          borderRadius="md"
-          overflow="hidden"
-          mx="auto"
-          mt={ 10 }
-        />
-      ) }
+      { (feature?.essentialDappsAdEnabled && !isMobile) }
     </>
   );
 };

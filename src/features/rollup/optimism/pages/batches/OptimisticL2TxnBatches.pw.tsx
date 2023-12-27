@@ -7,9 +7,8 @@ import { test, expect } from 'playwright/lib';
 
 import OptimisticL2TxnBatches from './OptimisticL2TxnBatches';
 
-test('base view', async({ render, mockTextAd, mockEnvs, mockApiResponse }) => {
+test('base view', async({ render, mockEnvs, mockApiResponse }) => {
   test.slow();
-  await mockTextAd();
   await mockEnvs(ENVS_MAP.optimisticRollup);
   await mockApiResponse('core:optimistic_l2_txn_batches', txnBatchesData);
   await mockApiResponse('core:optimistic_l2_txn_batches_count', 1235016);

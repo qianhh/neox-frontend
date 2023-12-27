@@ -9,10 +9,9 @@ import { test, expect } from 'playwright/lib';
 
 import UserOps from './UserOps';
 
-test('base view', async({ render, mockEnvs, mockTextAd, mockApiResponse }) => {
+test('base view', async({ render, mockEnvs, mockApiResponse }) => {
   test.slow();
   await mockEnvs(ENVS_MAP.userOps);
-  await mockTextAd();
   await mockApiResponse('core:user_ops', userOpsData);
   await mockApiResponse('core:stats', { ...statsMock.base, coin_price: '2442.789' });
 

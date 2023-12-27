@@ -13,7 +13,6 @@ import * as mockFeatures from './fixtures/mockFeatures';
 import * as mockMultichainConfig from './fixtures/mockMultichainConfig';
 import * as mockRegistry from './fixtures/mockRegistry';
 import * as mockRpcResponse from './fixtures/mockRpcResponse';
-import * as mockTextAd from './fixtures/mockTextAd';
 import * as render from './fixtures/render';
 import * as socketServer from './fixtures/socketServer';
 import { ctPort } from './utils/ports';
@@ -34,7 +33,6 @@ export interface Fixtures {
   mockRpcResponse: mockRpcResponse.MockRpcResponseFixture;
   createSocket: socketServer.CreateSocketFixture;
   injectMetaMaskProvider: injectMetaMaskProvider.InjectMetaMaskProvider;
-  mockTextAd: mockTextAd.MockTextAdFixture;
 }
 
 export type TestFnArgs = Fixtures & { page: Page };
@@ -56,12 +54,11 @@ const test = base.extend<Fixtures>({
   // FIXME: for some reason Playwright does not intercept requests to text ad provider when running multiple tests in parallel
   // even if we have a global request interceptor (maybe it is related to service worker issue, maybe not)
   // so we have to inject mockTextAd fixture in each test and mock the response where it is needed
-  mockTextAd: mockTextAd.default,
   createSocket: socketServer.createSocket,
   injectMetaMaskProvider: injectMetaMaskProvider.default,
 });
 
-test.beforeEach(async({ page, mockTextAd, mockRegistry }) => {
+test.beforeEach(async({ page, mockRegistry }) => {
   // The worker reuses the browser context, and Playwright only resets storage for origins it seeded
   // itself, so envs and feature flags a previous test wrote to localStorage would leak into this one.
   await page.evaluate(() => window.localStorage.clear());
@@ -90,10 +87,6 @@ test.beforeEach(async({ page, mockTextAd, mockRegistry }) => {
     }
     route.continue();
   });
-
-  // with few exceptions:
-  //  1. mock text AD requests
-  await mockTextAd();
 });
 
 test.afterEach(async({ mockRegistry }) => {

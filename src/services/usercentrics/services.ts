@@ -18,9 +18,6 @@ export const SERVICES = {
   growthBook: {
     name: 'GrowthBook',
   },
-  adbutler: {
-    name: 'AdButler',
-  },
   slise: {
     name: 'Slise',
   },
@@ -40,7 +37,6 @@ export const CONSENT_RESULT_ALL_ACCEPTED: UsercentricsConsentResult = {
   googleAnalytics: true,
   rollbar: true,
   growthBook: true,
-  adbutler: true,
   slise: true,
   sevio: true,
   specify: true,

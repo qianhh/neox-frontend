@@ -6,10 +6,9 @@ import { test, expect } from 'playwright/lib';
 import * as arbitrumTxnBatchesMock from '../../mocks/txn-batches';
 import ArbitrumL2TxnBatches from './ArbitrumL2TxnBatches';
 
-test('base view', async({ render, mockEnvs, mockTextAd, mockApiResponse }) => {
+test('base view', async({ render, mockEnvs, mockApiResponse }) => {
   test.slow();
   await mockEnvs(ENVS_MAP.arbitrumRollup);
-  await mockTextAd();
   await mockApiResponse('core:arbitrum_l2_txn_batches', arbitrumTxnBatchesMock.baseResponse);
   await mockApiResponse('core:arbitrum_l2_txn_batches_count', 9927);
 

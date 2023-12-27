@@ -103,7 +103,6 @@ const schema = composeSchemas([
   uiSchemas.viewsSchema,
   featuresSchemas.accountSchema,
   featuresSchemas.address3rdPartyWidgetsConfigSchema,
-  featuresSchemas.adsSchema,
   featuresSchemas.apiDocsSchema,
   featuresSchemas.beaconChainSchema,
   featuresSchemas.bridgedTokensSchema,

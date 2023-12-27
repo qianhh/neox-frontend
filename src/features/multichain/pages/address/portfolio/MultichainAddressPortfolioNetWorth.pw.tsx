@@ -37,7 +37,6 @@ test('base view +@mobile', async({ render, page }) => {
   );
 
   await expect(component).toHaveScreenshot({
-    mask: [ page.locator(pwConfig.adsBannerSelector) ],
     maskColor: pwConfig.maskColor,
   });
 });
@@ -54,7 +53,6 @@ test.describe('small desktop', () => {
       />,
     );
     await expect(component).toHaveScreenshot({
-      mask: [ page.locator(pwConfig.adsBannerSelector) ],
       maskColor: pwConfig.maskColor,
     });
   });

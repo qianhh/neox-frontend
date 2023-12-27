@@ -207,7 +207,6 @@ const AdvancedFilter = () => {
     <>
       <PageTitle
         title="Advanced filter"
-        withTextAd
       />
       <FilterTagsRow
         mb={ 6 }

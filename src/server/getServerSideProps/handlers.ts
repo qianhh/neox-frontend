@@ -2,8 +2,6 @@
 
 import type { GetServerSidePropsContext, GetServerSidePropsResult } from 'next';
 
-import type { AdBannerProviders } from 'src/features/ads/banner/types/config';
-
 import { CSP_NONCE_HEADER } from 'src/server/constants';
 
 import type * as metadata from 'src/shell/metadata';
@@ -16,7 +14,6 @@ import { SECOND, YEAR } from 'src/toolkit/utils/consts';
 
 import { isLikelyHumanBrowser, isKnownBotRequest } from '../utils/checkRealBrowser';
 
-const adBannerFeature = config.features.adsBanner;
 
 const PAGEVIEW_PING_TIMEOUT = 2 * SECOND;
 const UUID_COOKIE_MAX_AGE_SEC = YEAR / SECOND;
@@ -25,7 +22,6 @@ export interface Props<Pathname extends Route['pathname'] = never> {
   query: Route['query'];
   cookies: string;
   referrer: string;
-  adBannerProvider: AdBannerProviders | null;
   // if apiData is undefined, Next.js will complain that it is not serializable
   // so we force it to be always present in the props but it can be null
   apiData: metadata.ApiData<Pathname> | null;
@@ -43,19 +39,6 @@ Promise<GetServerSidePropsResult<Props<Pathname>>> => {
   const cspNonce = cspNonceValue ? String(cspNonceValue) : null;
 
   const onionDomain = Array.isArray(req.headers?.['onion-location']) ? req.headers?.['onion-location'][0] : req.headers?.['onion-location'] ?? null;
-
-  const adBannerProvider = (() => {
-    if (adBannerFeature.isEnabled) {
-      if ('additionalProvider' in adBannerFeature && adBannerFeature.additionalProvider) {
-        // we need to get a random ad provider on the server side to keep it consistent with the client side
-        const randomIndex = Math.round(Math.random());
-        return [ adBannerFeature.provider, adBannerFeature.additionalProvider ][randomIndex];
-      } else {
-        return adBannerFeature.provider;
-      }
-    }
-    return null;
-  })();
 
   let uuid = cookies.getFromCookieString(req.headers.cookie || '', cookies.NAMES.UUID);
   if (!uuid && appProfile !== 'private') {
@@ -100,7 +83,6 @@ Promise<GetServerSidePropsResult<Props<Pathname>>> => {
       query,
       cookies: req.headers.cookie || '',
       referrer: req.headers.referer || '',
-      adBannerProvider: adBannerProvider,
       apiData: null,
       uuid,
       cspNonce,

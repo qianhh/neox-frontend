@@ -19,8 +19,7 @@ const hooksConfig = {
   },
 };
 
-test('base view +@mobile +@dark-mode', async({ render, mockApiResponse, mockTextAd, mockAssetResponse, page }) => {
-  await mockTextAd();
+test('base view +@mobile +@dark-mode', async({ render, mockApiResponse, mockAssetResponse, page }) => {
   await mockApiResponse('contractInfo:pool', poolMock.base, { pathParams: { instanceId: config.apis.contractInfo?.instanceId, hash: addressHash } });
   await mockApiResponse('core:address', addressMock.contract, { pathParams: { hash: poolMock.base.pool_id } });
   // The page requests the address of the placeholder pool before the pool query resolves
@@ -29,7 +28,6 @@ test('base view +@mobile +@dark-mode', async({ render, mockApiResponse, mockText
   await mockAssetResponse(poolMock.base.base_token_icon_url as string, './playwright/mocks/image_md.jpg');
   const component = await render(<Pool/>, { hooksConfig });
   await expect(component).toHaveScreenshot({
-    mask: [ page.locator(pwConfig.adsBannerSelector) ],
     maskColor: pwConfig.maskColor,
     maxDiffPixels: 20,
   });

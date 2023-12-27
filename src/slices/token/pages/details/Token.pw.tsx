@@ -52,10 +52,6 @@ const mockOptionalServicesDown = async(mockApiResponse: TestFnArgs['mockApiRespo
   await page.route(tokenInfo.icon_url as string, (route) => route.fulfill({ status: 404 }));
 };
 
-test.beforeEach(async({ mockTextAd }) => {
-  await mockTextAd();
-});
-
 test('base view', async({ render, page, createSocket, mockApiResponse }) => {
   await mockTokenData(mockApiResponse);
   await mockOptionalServicesDown(mockApiResponse, page);
@@ -65,7 +61,6 @@ test('base view', async({ render, page, createSocket, mockApiResponse }) => {
   await socketServer.joinChannel(socket, `tokens:${ hash }`);
 
   await expect(component).toHaveScreenshot({
-    mask: [ page.locator(pwConfig.adsBannerSelector) ],
     maskColor: pwConfig.maskColor,
   });
 });
@@ -90,12 +85,11 @@ test('with verified info', async({ render, page, createSocket, mockApiResponse, 
   await page.getByLabel('Show info').click();
 
   await expect(component).toHaveScreenshot({
-    mask: [ page.locator(pwConfig.adsBannerSelector) ],
     maskColor: pwConfig.maskColor,
   });
 });
 
-test('bridged token', async({ render, page, createSocket, mockApiResponse, mockAssetResponse, mockEnvs }) => {
+test('bridged token', async({ render, createSocket, mockApiResponse, mockAssetResponse, mockEnvs }) => {
   const hash = bridgedTokenA.address_hash;
   const hooksConfig = {
     router: {
@@ -122,7 +116,6 @@ test('bridged token', async({ render, page, createSocket, mockApiResponse, mockA
   await component.getByText('369,000,000 HyFi').waitFor({ state: 'visible' });
 
   await expect(component).toHaveScreenshot({
-    mask: [ page.locator(pwConfig.adsBannerSelector) ],
     maskColor: pwConfig.maskColor,
   });
 });
@@ -140,7 +133,6 @@ test('scam token', async({ render, page, createSocket, mockApiResponse, mockEnvs
   await socketServer.joinChannel(socket, `tokens:${ hash }`);
 
   await expect(component).toHaveScreenshot({
-    mask: [ page.locator(pwConfig.adsBannerSelector) ],
     maskColor: pwConfig.maskColor,
   });
 });
@@ -159,12 +151,11 @@ test.describe('mobile', () => {
     await component.getByText('100 ARIA').waitFor({ state: 'visible', timeout: 10_000 });
 
     await expect(component).toHaveScreenshot({
-      mask: [ page.locator(pwConfig.adsBannerSelector) ],
       maskColor: pwConfig.maskColor,
     });
   });
 
-  test('with verified info', async({ render, page, createSocket, mockApiResponse, mockAssetResponse }) => {
+  test('with verified info', async({ render, createSocket, mockApiResponse, mockAssetResponse }) => {
     test.slow();
     await mockTokenData(mockApiResponse);
     await mockApiResponse(
@@ -181,7 +172,6 @@ test.describe('mobile', () => {
     await component.getByText('100 ARIA').waitFor({ state: 'visible', timeout: 10_000 });
 
     await expect(component).toHaveScreenshot({
-      mask: [ page.locator(pwConfig.adsBannerSelector) ],
       maskColor: pwConfig.maskColor,
     });
   });

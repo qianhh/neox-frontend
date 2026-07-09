@@ -314,28 +314,28 @@ export default function useNavItems(): ReturnType {
       };
     })();
 
-    const apiNavItem: NavItem | null = (() => {
-      const feature = getFeaturePayload(config.features.apiDocs);
+    // const apiNavItem: NavItem | null = (() => {
+    //   const feature = getFeaturePayload(config.features.apiDocs);
 
-      if (!feature) {
-        return null;
-      }
+    //   if (!feature) {
+    //     return null;
+    //   }
 
-      if (feature.mode === 'external') {
-        return {
-          text: 'API',
-          url: feature.url,
-          icon: 'navigation/api_docs',
-        };
-      }
+    //   if (feature.mode === 'external') {
+    //     return {
+    //       text: 'API',
+    //       url: feature.url,
+    //       icon: 'navigation/api_docs',
+    //     };
+    //   }
 
-      return {
-        text: 'API',
-        nextRoute: { pathname: '/api-docs' as const },
-        icon: 'navigation/api_docs',
-        isActive: pathname.startsWith('/api-docs'),
-      };
-    })();
+    //   return {
+    //     text: 'API',
+    //     nextRoute: { pathname: '/api-docs' as const },
+    //     icon: 'navigation/api_docs',
+    //     isActive: pathname.startsWith('/api-docs'),
+    //   };
+    // })();
 
     const otherNavItems: Array<NavItem> | Array<Array<NavItem>> = [
       config.features.multichain.isEnabled ? {
@@ -379,7 +379,7 @@ export default function useNavItems(): ReturnType {
         isActive: pathname.startsWith('/app') || pathname.startsWith('/essential-dapps'),
       } : null,
       statsNavItem,
-      apiNavItem,
+      // apiNavItem,
       {
         text: 'Other',
         icon: 'navigation/other',
